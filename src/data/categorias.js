@@ -1,3 +1,4 @@
+import { CATALOGO_POR_ID } from './catalogo'
 export const CATEGORIAS = [
   'Frutas',
   'Legumes e verduras',
@@ -38,12 +39,16 @@ const POR_NOME = [
   ['suco', '🧃'], ['refrigerante', '🥤'], ['cerveja', '🍺'], ['vinho', '🍷'], ['cafe', '☕'],
   ['sorvete', '🍨'], ['bolo', '🍰'], ['chocolate', '🍫'], ['pizza', '🍕'],
 ]
+const EMOJI_CATALOGO = Object.fromEntries(Object.entries(CATALOGO_POR_ID).map(([id, i]) => [id, i.emoji]))
+
 const POR_CATEGORIA = {
   'Frutas': '🍎', 'Legumes e verduras': '🥬', 'Laticínios': '🥛', 'Carnes': '🥩',
   'Grãos e massas': '🌾', 'Bebidas': '🧃', 'Congelados': '🧊', 'Sobras': '🍲', 'Outros': '📦',
 }
 
+// O ícone vem do catálogo quando o alimento é de lá; senão, pelo nome e pela categoria
 export function emojiDo(alimento) {
+  if (alimento.catalogo_id && EMOJI_CATALOGO[alimento.catalogo_id]) return EMOJI_CATALOGO[alimento.catalogo_id]
   const nome = normalizar(alimento.nome)
   for (const [palavra, emoji] of POR_NOME) {
     if (nome.split(/\s+/).some((p) => mesmaPalavra(p, palavra))) return emoji

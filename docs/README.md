@@ -15,13 +15,14 @@ Entregas da disciplina **Tópicos Avançados em Negócios Digitais**, seguindo a
 | 7 | [Testes](07-testes.md) | Casos de teste e testes automáticos |
 | 8 | [Implantação](08-implantacao.md) | Publicação, infraestrutura, instalação e rollback |
 | 9 | [Equipe](09-equipe.md) | Product Owner, Tech Leader e funções do time |
+| — | [Pendências: validações](pendencias-validacoes.md) | 29 validações que faltam, com prioridade e status |
 
 ## Resumo rápido
 
 * **App publicado:** https://freshly-blond.vercel.app
 * **Tipo:** PWA (instala pelo navegador, sem loja)
 * **Linguagem:** JavaScript (React) · **Banco:** PostgreSQL no Supabase · **Hospedagem:** Vercel
-* **Testes:** `npm test` (18 testes automáticos)
+* **Testes:** `npm test` (73 testes automáticos)
 * **Equipe:** Christyan Assolini, Isabele Pires, Julia Lopes e Vitor Hugo Ramos
 
 ## Diagramas

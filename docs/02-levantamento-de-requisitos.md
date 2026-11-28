@@ -37,7 +37,7 @@ Descrevem **como o sistema deve funcionar**: qualidade, restrições técnicas e
 | RNF03 | Compatibilidade | O app deve funcionar nos navegadores atuais de Android (Chrome) e iPhone (Safari), e ser instalável como PWA. |
 | RNF04 | Segurança | Cada usuário só pode ler e alterar os próprios alimentos. A regra fica no banco (RLS, segurança por linha), e não só na tela. |
 | RNF05 | Segurança | As senhas devem ser guardadas criptografadas (hash), nunca em texto puro, e a comunicação deve usar HTTPS. |
-| RNF06 | Desempenho | O app deve abrir em até 3 segundos numa conexão 4G. O pacote principal tem cerca de 152 KB compactado. |
+| RNF06 | Desempenho | O app deve abrir em até 3 segundos numa conexão 4G. O pacote principal tem cerca de 100 KB compactado (conferir com `npm run build` a cada versão). |
 | RNF07 | Disponibilidade | Depois de instalado, o app deve abrir mesmo sem internet (os arquivos ficam guardados pelo service worker). Os dados precisam de conexão. |
 | RNF08 | Localização | Textos em português do Brasil, datas no formato dd/mm/aaaa e valores em reais (R$). |
 | RNF09 | Custo | A infraestrutura deve ser gratuita: hospedagem na Vercel (plano Hobby) e banco no Supabase (plano Free). |

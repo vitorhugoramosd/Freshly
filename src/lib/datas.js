@@ -62,3 +62,22 @@ export function formatarReais(valor) {
   const casas = Number.isInteger(v) ? 0 : 2 // "R$ 87" ou "R$ 32,50"
   return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: casas, maximumFractionDigits: casas })
 }
+
+// Dias entre duas datas "AAAA-MM-DD" (negativo se a segunda vem antes)
+export function diasEntre(deISO, ateISO) {
+  return Math.round((paraData(ateISO) - paraData(deISO)) / 86400000)
+}
+
+// Converte uma data e hora (ex.: finalizado_em) para "AAAA-MM-DD" no fuso do celular
+export function dataLocalISO(isoDataHora) {
+  return paraISO(new Date(isoDataHora))
+}
+
+// Classe de cor do vencimento na tela, a partir da mesma faixa de prioridade:
+// vencido → vermelho; agora ou breve (até 7 dias) → laranja; depois → verde
+export function classeVencimento(iso) {
+  const p = prioridade(iso)
+  if (p === 'vencido') return 'vencido'
+  if (p === 'depois') return 'ok'
+  return 'alerta'
+}

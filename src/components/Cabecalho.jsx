@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { useApp } from '../lib/AppContext'
+import { useApp } from '../lib/useApp'
 import logo from '../logo.png'
 
 // Topo da tela inicial: logo à esquerda, inicial do usuário à direita

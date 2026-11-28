@@ -53,6 +53,11 @@ Sem o arquivo `.env`, o app roda em **modo demonstração** (dados só no navega
 
 O passo a passo completo (Supabase + Vercel) está em [docs/08-implantacao.md](docs/08-implantacao.md). Resumo: rodar `supabase/schema.sql` no SQL Editor do Supabase, importar o repositório na Vercel com as variáveis `VITE_SUPABASE_URL` e `VITE_SUPABASE_KEY`, e fazer o deploy. Depois disso, cada push na `main` publica sozinho.
 
+### Configurar o Supabase (uma vez)
+
+* Rodar de novo o `supabase/schema.sql` depois de atualizar o código: ele pode rodar mais de uma vez e acrescenta as regras novas (na 1.1.0: as colunas do catálogo e a tabela `sugestoes_alimento`).
+* Em **Authentication → URL Configuration**: a **Site URL** deve ser o endereço da Vercel, e as **Redirect URLs** devem incluir esse endereço, `<endereço>/nova-senha` (para o "Esqueci minha senha") e `http://localhost:5173`. Se ficarem no padrão (localhost), o link do e-mail não abre no celular.
+
 ## Instalar no celular
 
 * **Android (Chrome):** abra o link e toque em **Instalar app** (ou menu ⋮ → Adicionar à tela inicial).
@@ -60,11 +65,10 @@ O passo a passo completo (Supabase + Vercel) está em [docs/08-implantacao.md](d
 
 ## Para a demonstração
 
-Em **Mais → Adicionar alimentos de exemplo**, o app cadastra uma lista pronta (alimentos vencendo, consumidos e descartados), para as telas de Receitas e Economia aparecerem cheias.
+No **modo demonstração**, em **Mais → Restaurar dados de exemplo**, o app volta para uma lista pronta (alimentos vencendo, consumidos e descartados), para as telas de Receitas e Economia aparecerem cheias. Em contas reais esse botão não aparece, para não misturar dados falsos na Economia.
 
 ## Próximos passos
 
-* **Recuperação de senha** por e-mail.
 * **Alertas com o app fechado:** Web Push com uma Edge Function do Supabase agendada.
 * **Geladeira compartilhada:** uma tabela de "casas" com membros, para a família ou república dividir a lista.
 * **Lojas:** o mesmo app pode ser empacotado para a Play Store com Capacitor ou TWA (Trusted Web Activity).

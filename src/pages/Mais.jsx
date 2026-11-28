@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react'
-import { Bell, LogOut, Smartphone, RotateCcw, Share } from 'lucide-react'
-import { useApp } from '../lib/AppContext'
+import { Link } from 'react-router-dom'
+import { Bell, LogOut, Smartphone, RotateCcw, Share, History, FileText, ChevronRight, Pencil, Palette } from 'lucide-react'
+import { TEMAS, aplicarTema, lerTema } from '../lib/tema'
+import { Confirmar } from '../components/Folha'
+import { useApp } from '../lib/useApp'
 import * as db from '../lib/db'
 import { pedirPermissao, permissaoAtual, verificarAlertas } from '../lib/alertas'
 
@@ -8,6 +11,11 @@ export default function Mais() {
   const { sessao, nome, alimentos, notificar, recarregar } = useApp()
   const [permissao, setPermissao] = useState(permissaoAtual())
   const [instalar, setInstalar] = useState(null)
+  const [editandoNome, setEditandoNome] = useState(false)
+  const [novoNome, setNovoNome] = useState('')
+  const [confirmarExemplos, setConfirmarExemplos] = useState(false)
+  const [tema, setTema] = useState(lerTema)
+  const escolherTema = (t) => { aplicarTema(t); setTema(t) }
 
   // No Android/Chrome o navegador avisa que o app pode ser instalado
   useEffect(() => {
@@ -19,8 +27,9 @@ export default function Mais() {
   const instalado = window.matchMedia?.('(display-mode: standalone)').matches || window.navigator.standalone
   const ehIphone = /iphone|ipad|ipod/i.test(navigator.userAgent)
 
+  // Só existe no modo demonstração: numa conta real, gravaria dados falsos na Economia
   async function carregarExemplos() {
-    if (!db.MODO_DEMO && !window.confirm('Adicionar 14 alimentos de exemplo à sua conta? Bom para demonstrar o app.')) return
+    setConfirmarExemplos(false)
     try {
       await db.carregarExemplos()
       await recarregar()
@@ -41,16 +50,54 @@ export default function Mais() {
     }
   }
 
+  async function salvarNome(e) {
+    e.preventDefault()
+    const n = novoNome.trim()
+    if (!n) return
+    try {
+      await db.atualizarNome(n)
+      setEditandoNome(false)
+      notificar('Nome atualizado')
+    } catch {
+      notificar('Não foi possível salvar o nome.')
+    }
+  }
+
   return (
     <>
       <h1 className="titulo-tela">Mais</h1>
 
       <section className="cartao bloco perfil">
         <span className="avatar grande">{(nome || '?').charAt(0).toUpperCase()}</span>
-        <div>
-          <strong>{nome}</strong>
-          <p className="suave">{sessao?.user?.email}</p>
+        {editandoNome ? (
+          <form className="perfil-form" onSubmit={salvarNome}>
+            <input value={novoNome} onChange={(e) => setNovoNome(e.target.value)} aria-label="Seu nome" maxLength={40} autoFocus autoComplete="given-name" />
+            <button className="botao pequeno">Salvar</button>
+          </form>
+        ) : (
+          <>
+            <div>
+              <strong>{nome}</strong>
+              <p className="suave">{sessao?.user?.email}</p>
+            </div>
+            <button className="icone-btn" aria-label="Editar nome" onClick={() => { setNovoNome(nome); setEditandoNome(true) }}><Pencil size={18} /></button>
+          </>
+        )}
+      </section>
+
+      <nav className="cartao lista">
+        <Link to="/historico" className="linha-link"><History size={20} /> <span>Histórico</span> <ChevronRight size={18} /></Link>
+        <Link to="/termos" className="linha-link"><FileText size={20} /> <span>Termos de uso e privacidade</span> <ChevronRight size={18} /></Link>
+      </nav>
+
+      <section className="cartao bloco">
+        <h3><Palette size={18} /> Tema</h3>
+        <div className="segmentado" role="group" aria-label="Tema do app">
+          {TEMAS.map(([valor, rotulo]) => (
+            <button key={valor} type="button" aria-pressed={tema === valor} className={tema === valor ? 'ativo' : ''} onClick={() => escolherTema(valor)}>{rotulo}</button>
+          ))}
         </div>
+        <p className="suave pequeno">Automático segue o modo claro ou escuro do celular.</p>
       </section>
 
       <section className="cartao bloco">
@@ -76,12 +123,22 @@ export default function Mais() {
         </section>
       )}
 
-      <button className="botao secundario" onClick={carregarExemplos}>
-        <RotateCcw size={18} /> {db.MODO_DEMO ? 'Restaurar dados de exemplo' : 'Adicionar alimentos de exemplo'}
-      </button>
+      {db.MODO_DEMO && (
+        <button className="botao secundario" onClick={() => setConfirmarExemplos(true)}>
+          <RotateCcw size={18} /> Restaurar dados de exemplo
+        </button>
+      )}
+      <Confirmar
+        aberta={confirmarExemplos}
+        titulo="Restaurar os dados de exemplo?"
+        texto="A lista deste aparelho volta para os alimentos de exemplo."
+        rotulo="Restaurar"
+        aoConfirmar={carregarExemplos}
+        aoFechar={() => setConfirmarExemplos(false)}
+      />
 
       <button className="botao fantasma perigo" onClick={db.sair}><LogOut size={18} /> Sair da conta</button>
-      <p className="suave pequeno centro">Freshly · Mais organização. Menos desperdício.</p>
+      <p className="suave pequeno centro">Freshly {import.meta.env.VITE_APP_VERSION} · Mais organização. Menos desperdício.</p>
     </>
   )
 }

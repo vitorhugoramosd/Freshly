@@ -3,6 +3,7 @@ import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { Home, Package, ChefHat, PiggyBank, Menu, Plus } from 'lucide-react'
 import { useApp } from '../lib/AppContext'
 import { MODO_DEMO } from '../lib/db'
+import logo from '../logo.png'
 
 const ABAS = [
   { para: '/', rotulo: 'Início', Icone: Home },
@@ -27,6 +28,7 @@ export default function Layout() {
       </button>
 
       <nav className="abas" aria-label="Navegação principal">
+        <span className="lateral-marca"><img src={logo} alt="" /> Freshly</span>
         {ABAS.map(({ para, rotulo, Icone }) => (
           <NavLink key={para} to={para} end={para === '/'} className="aba">
             <Icone size={22} />

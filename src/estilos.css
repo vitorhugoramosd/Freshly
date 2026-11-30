@@ -285,3 +285,61 @@ h1, h2, h3 { font-family: var(--fonte-titulo); color: var(--verde-escuro); margi
 /* ---------- Mais ---------- */
 .perfil { flex-direction: row; align-items: center; gap: 14px; }
 .perfil strong { font-size: 18px; }
+
+/* ---------- Visão de computador ----------
+   Em telas largas o app usa a tela inteira: abas viram um menu lateral e as
+   listas ganham colunas. A classe "visao-celular" no <html> (botão
+   "Ver como celular") desliga tudo isso e volta ao layout de celular. */
+.lateral-marca, .botao-visao { display: none; }
+
+@media (min-width: 900px) {
+  .botao-visao {
+    display: flex; align-items: center; gap: 8px; position: fixed; z-index: 50;
+    border: 1px solid var(--borda); background: #fff; color: var(--verde); font-weight: 800; font-size: 14px;
+    border-radius: 999px; padding: 10px 16px; box-shadow: var(--sombra);
+  }
+  html.visao-celular .botao-visao { top: 18px; right: 18px; }
+  html.visao-celular body { background: #E9E8E1; }
+  html.visao-celular .app { background: var(--fundo); box-shadow: 0 0 40px rgba(18, 61, 45, .08); }
+
+  html:not(.visao-celular) .botao-visao { left: 20px; bottom: 22px; width: 200px; justify-content: center; }
+
+  /* menu lateral */
+  html:not(.visao-celular) .app { max-width: none; padding-left: 240px; }
+  html:not(.visao-celular) .abas {
+    left: 0; top: 0; bottom: 0; transform: none; width: 240px; max-width: none;
+    display: flex; flex-direction: column; gap: 4px; padding: 28px 16px;
+    border-top: 0; border-right: 1px solid var(--borda); background: #fff;
+  }
+  html:not(.visao-celular) .lateral-marca {
+    display: flex; align-items: center; gap: 8px; margin: 0 8px 22px;
+    font-family: var(--fonte-titulo); font-weight: 900; font-size: 26px; color: var(--verde-escuro);
+  }
+  html:not(.visao-celular) .lateral-marca img { height: 32px; }
+  html:not(.visao-celular) .aba { flex-direction: row; gap: 12px; font-size: 15.5px; padding: 12px 14px; border-radius: 12px; color: var(--suave); }
+  html:not(.visao-celular) .aba:hover { background: #F4F4EF; }
+  html:not(.visao-celular) .aba.active { background: var(--verde-claro); color: var(--verde); }
+  html:not(.visao-celular) .cabecalho .marca { visibility: hidden; }
+
+  /* conteúdo largo */
+  html:not(.visao-celular) .conteudo { max-width: 1100px; margin: 0 auto; padding: 36px 40px 60px; }
+  html:not(.visao-celular) .tela-cheia { max-width: 720px; }
+  html:not(.visao-celular) .fab { right: 40px; bottom: 40px; }
+  html:not(.visao-celular) .toast { bottom: 40px; }
+  html:not(.visao-celular) .saudacao { font-size: 34px; }
+  html:not(.visao-celular) .titulo-tela { font-size: 34px; }
+
+  /* listas em duas colunas e receitas em três */
+  html:not(.visao-celular) .secao .lista { display: grid; grid-template-columns: 1fr 1fr; }
+  html:not(.visao-celular) .secao .lista > .item:nth-child(2) { border-top: 0; }
+  html:not(.visao-celular) .secao .lista > .item:nth-child(even) { border-left: 1px solid var(--borda); }
+  html:not(.visao-celular) .receitas { display: grid; grid-template-columns: repeat(3, 1fr); }
+  html:not(.visao-celular) .receita { flex-direction: column; text-align: center; padding: 18px; }
+  html:not(.visao-celular) .receita-texto { align-items: center; max-width: 100%; }
+  html:not(.visao-celular) .receita-meta { justify-content: center; }
+  html:not(.visao-celular) .item:hover, html:not(.visao-celular) .receita:hover { background: #FAFAF7; }
+
+  /* menu de ações vira uma janela no meio da tela */
+  html:not(.visao-celular) .sheet-fundo { align-items: center; }
+  html:not(.visao-celular) .sheet { border-radius: 24px; max-width: 440px; }
+}

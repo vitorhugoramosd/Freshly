@@ -10,6 +10,7 @@ import Receitas from './pages/Receitas'
 import DetalheReceita from './pages/DetalheReceita'
 import Economia from './pages/Economia'
 import Mais from './pages/Mais'
+import BotaoVisao from './components/BotaoVisao'
 
 export default function App() {
   const { sessao } = useApp()
@@ -20,6 +21,8 @@ export default function App() {
   if (!sessao) return <Login />
 
   return (
+    <>
+    <BotaoVisao />
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<Inicio />} />
@@ -33,5 +36,6 @@ export default function App() {
       <Route path="receitas/:id" element={<DetalheReceita />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
+    </>
   )
 }

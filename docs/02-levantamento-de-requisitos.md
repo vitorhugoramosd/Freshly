@@ -75,7 +75,7 @@ Descrevem **como o sistema deve funcionar**: qualidade, restrições técnicas e
 
 ### Receitas
 
-* **RN11:** Uma receita é sugerida quando algum ingrediente dela está cadastrado e ainda não venceu. Alimentos vencidos não entram na sugestão.
+* **RN11:** Uma receita é sugerida quando pelo menos um dos ingredientes principais dela está cadastrado e ainda não venceu. Alimentos vencidos não entram na sugestão. A receita mostra o que a pessoa já tem, o que ainda vai precisar e os ingredientes opcionais.
 * **RN12:** As receitas são ordenadas por pontos. Cada ingrediente vale 3 pontos se for "consumir agora", 2 se for "em breve" e 1 se for "depois".
 
 ### Economia

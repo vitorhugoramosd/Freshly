@@ -67,6 +67,17 @@ describe('RN11 e RN12: sugestão de receitas', () => {
     expect(usados).not.toContain('Ovos')
   })
 
+  it('CT-11: só sugere com ingrediente principal e lista o que falta', () => {
+    const lista = [
+      alimento({ nome: 'Arroz', validade: '2026-12-20' }),
+      alimento({ nome: 'Tomate', validade: '2026-11-15' }),
+    ]
+    const receitas = sugerirReceitas(lista)
+    expect(receitas.find((r) => r.id === 'omelete')).toBeUndefined() // tomate sozinho não vira omelete
+    const mexidao = receitas.find((r) => r.id === 'mexido-carne')
+    expect(mexidao.faltam).toContain('feijão cozido')
+  })
+
   it('CT-12: sem alimentos cadastrados, não sugere receita', () => {
     expect(sugerirReceitas([])).toEqual([])
   })

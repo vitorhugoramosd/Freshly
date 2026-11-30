@@ -259,6 +259,7 @@ h1, h2, h3 { font-family: var(--fonte-titulo); color: var(--verde-escuro); margi
 .receita-capa { font-size: 90px; text-align: center; background: var(--verde-claro); border-radius: var(--raio); padding: 18px 0; }
 .lista-simples { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
 .lista-simples li { display: flex; justify-content: space-between; gap: 10px; font-weight: 700; }
+.receita-lado, .receita-corpo { display: flex; flex-direction: column; gap: 14px; }
 .passos { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; }
 
 /* ---------- Economia ---------- */
@@ -323,7 +324,12 @@ h1, h2, h3 { font-family: var(--fonte-titulo); color: var(--verde-escuro); margi
 
   /* conteúdo largo */
   html:not(.visao-celular) .conteudo { max-width: 1100px; margin: 0 auto; padding: 36px 40px 60px; }
-  html:not(.visao-celular) .tela-cheia { max-width: 720px; }
+  html:not(.visao-celular) .app.tela-cheia { max-width: 720px; padding-left: 0; }
+  html:not(.visao-celular) .app.tela-receita { max-width: 1100px; }
+  html:not(.visao-celular) .receita-detalhe { display: grid; grid-template-columns: 380px 1fr; gap: 32px; align-items: start; }
+  html:not(.visao-celular) .receita-lado { position: sticky; top: 80px; }
+  html:not(.visao-celular) .receita-lado .receita-meta { justify-content: flex-start; margin-top: -4px; }
+  html:not(.visao-celular) .receita-corpo .passos { gap: 14px; font-size: 17px; }
   html:not(.visao-celular) .fab { right: 40px; bottom: 40px; }
   html:not(.visao-celular) .toast { bottom: 40px; }
   html:not(.visao-celular) .saudacao { font-size: 34px; }

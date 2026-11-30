@@ -13,7 +13,7 @@ Os testes automáticos fixam a data de "hoje" em **10/11/2026**, para o resultad
 npm test
 ```
 
-Resultado atual: **18 testes, 18 passando**.
+Resultado atual: **19 testes, 19 passando**.
 
 ## 7.2 Casos de Teste
 

@@ -20,23 +20,36 @@ export function agruparPorPrioridade(lista) {
 }
 
 // ---------------------------------------------------------------------
-// Receitas: cruza o nome dos alimentos com as "chaves" de cada receita.
+// Receitas: cruza o nome dos alimentos com os ingredientes de cada receita.
 // Quanto mais perto de vencer o ingrediente, mais pontos a receita ganha.
 // ---------------------------------------------------------------------
 const PESO = { agora: 3, breve: 2, depois: 1 }
 
+// O alimento cadastrado combina com alguma das palavras-chave? ("Peito de frango" combina com "frango")
+const combina = (alimento, chaves) => normalizar(alimento.nome).split(/\s+/).some((p) => chaves.some((c) => mesmaPalavra(p, c)))
+
+// Monta a receita com o que a pessoa já tem, o que falta e o que é opcional
+export function detalharReceita(receita, emCasa) {
+  const tem = (chaves) => emCasa.some((a) => combina(a, chaves))
+  const todos = [...receita.ingredientes, ...receita.seTiver]
+  return {
+    ...receita,
+    usados: emCasa.filter((a) => todos.some((ing) => combina(a, ing.chaves))),
+    faltam: receita.ingredientes.filter((ing) => !tem(ing.chaves)).map((ing) => ing.nome),
+    opcionais: receita.seTiver.filter((ing) => !tem(ing.chaves)).map((ing) => ing.nome),
+    temPrincipal: tem(receita.principais),
+  }
+}
+
 export function sugerirReceitas(lista) {
   const emCasa = ativos(lista).filter((a) => diasAte(a.validade) >= 0)
   return RECEITAS.map((receita) => {
-    const usados = emCasa.filter((a) => {
-      const palavras = normalizar(a.nome).split(/\s+/)
-      return receita.chaves.some((chave) => palavras.some((p) => mesmaPalavra(p, chave)))
-    })
-    const pontos = usados.reduce((soma, a) => soma + PESO[prioridade(a.validade)], 0)
-    const vencendo = usados.filter((a) => diasAte(a.validade) <= 7)
-    return { ...receita, usados, vencendo, pontos }
+    const r = detalharReceita(receita, emCasa)
+    const pontos = r.usados.reduce((soma, a) => soma + PESO[prioridade(a.validade)], 0)
+    const vencendo = r.usados.filter((a) => diasAte(a.validade) <= 7)
+    return { ...r, vencendo, pontos }
   })
-    .filter((r) => r.usados.length > 0)
+    .filter((r) => r.temPrincipal)
     .sort((a, b) => b.pontos - a.pontos || b.usados.length - a.usados.length)
 }
 
